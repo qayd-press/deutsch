@@ -427,7 +427,133 @@
     progress();
   }
 
+
+  /* ---------- videos (lazy YouTube, data from videos.json) ---------- */
+  function bdiTitle(text){
+    var esc = String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return esc.replace(/[A-Za-zÄÖÜäöüß][A-Za-z0-9ÄÖÜäöüß\-\/\.]*/g, function (m) {
+      return '<bdi dir="ltr">' + m + "</bdi>";
+    });
+  }
+
+  function videoCard(v){
+    var id = String(v.youtube || "").replace(/[^A-Za-z0-9_-]/g, "");
+    if (!id) return null;
+    var title = v.title || "فيديو الدرس";
+    var isShort = v.kind === "short";
+    var fig = document.createElement("figure");
+    fig.className = "video-card";
+    fig.setAttribute("data-video", id);
+
+    var frame = document.createElement("button");
+    frame.type = "button";
+    frame.className = "video-frame" + (isShort ? " short" : "");
+    frame.setAttribute("aria-label", "شغّل الفيديو: " + title);
+
+    var img = document.createElement("img");
+    img.src = "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+    img.alt = "";
+    img.width = 480;
+    img.height = 270;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.addEventListener("error", function () { img.style.display = "none"; });
+
+    var play = document.createElement("span");
+    play.className = "video-play";
+    play.innerHTML = '<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>';
+
+    frame.appendChild(img);
+    frame.appendChild(play);
+    frame.addEventListener("click", function () {
+      var box = document.createElement("div");
+      box.className = "video-frame" + (isShort ? " short" : "");
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&rel=0";
+      f.title = title;
+      f.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+      f.setAttribute("allowfullscreen", "");
+      f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      box.appendChild(f);
+      frame.parentNode.replaceChild(box, frame);
+    });
+
+    var cap = document.createElement("figcaption");
+    cap.className = "video-cap";
+    var meta = document.createElement("span");
+    meta.className = "video-meta";
+    if (isShort) {
+      var kind = document.createElement("span");
+      kind.className = "video-kind";
+      kind.textContent = "فيديو قصير";
+      meta.appendChild(kind);
+    }
+    var t = document.createElement("span");
+    t.className = "video-title";
+    t.innerHTML = bdiTitle(title);
+    meta.appendChild(t);
+
+    var link = document.createElement("a");
+    link.className = "video-link";
+    link.href = "https://www.youtube.com/watch?v=" + id;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = isShort ? "شوف الفيديو على يوتيوب" : "شوف الدرس على يوتيوب";
+
+    cap.appendChild(meta);
+    cap.appendChild(link);
+    fig.appendChild(frame);
+    fig.appendChild(cap);
+    return fig;
+  }
+
+  function initVideos(){
+    var lessonBtn = document.querySelector("#mark-done[data-lesson]");
+    var levelPage = document.querySelector("ul.lesson-list") ? document.querySelector("[data-done-count]") : null;
+    if (!lessonBtn && !levelPage) return;
+    var lessonId = lessonBtn ? lessonBtn.getAttribute("data-lesson") : "";
+    var level = levelPage ? levelPage.getAttribute("data-done-count") : "";
+
+    fetch("videos.json", { credentials: "same-origin" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        var now = Date.now();
+        var all = (data && data.videos ? data.videos : []).filter(function (v) {
+          if (!v || !v.youtube) return false;
+          if (v.live_at && Date.parse(v.live_at) > now) return false;
+          return true;
+        });
+        if (!all.length) return;
+
+        if (lessonId) {
+          var mine = all.filter(function (v) { return v.lesson === lessonId; });
+          var anchor = document.querySelector(".goal");
+          if (mine.length && anchor && anchor.parentNode) {
+            var block = document.createElement("div");
+            block.className = "video-block";
+            mine.forEach(function (v) { var c = videoCard(v); if (c) block.appendChild(c); });
+            if (block.children.length) anchor.parentNode.insertBefore(block, anchor.nextSibling);
+          }
+        }
+
+        if (level) {
+          var shorts = all.filter(function (v) { return !v.lesson && v.level === level; });
+          var list = document.querySelector("ul.lesson-list");
+          if (shorts.length && list && list.parentNode) {
+            var sec = document.createElement("section");
+            sec.className = "video-block";
+            var h = document.createElement("h2");
+            h.textContent = "فيديوهات قصيرة";
+            sec.appendChild(h);
+            shorts.forEach(function (v) { var c = videoCard(v); if (c) sec.appendChild(c); });
+            if (sec.children.length > 1) list.parentNode.insertBefore(sec, list.nextSibling);
+          }
+        }
+      })
+      .catch(function () {});
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
-    initTheme(); initNav(); initExercises(); initLesson(); initLevels(); initPlan(); initTest(); initDict(); initQuiz();
+    initTheme(); initNav(); initExercises(); initLesson(); initLevels(); initPlan(); initTest(); initDict(); initQuiz(); initVideos();
   });
 })();
