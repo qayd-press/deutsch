@@ -366,21 +366,18 @@ html[data-theme="dark"] .icon-btn .ic-sun{display:none}
 
 /* ---------- video (lazy YouTube) ---------- */
 .video-block{margin:30px 0 0}
-.video-block>h2{margin-top:0}
 .video-card{margin:0 0 18px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);overflow:hidden}
 .video-card:last-child{margin-bottom:0}
 .video-frame{position:relative;display:block;width:100%;max-width:100%;aspect-ratio:16/9;padding:0;border:0;border-bottom:1px solid var(--line);background:#000;cursor:pointer;overflow:hidden;transition:border-color .2s ease}
 .video-frame:hover,.video-frame:focus-visible{outline:0}
 .video-frame:hover .video-play span{background:var(--primary-2)}
 .video-frame img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
-.video-frame.short img{object-fit:contain}
 .video-frame iframe{position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
 .video-play{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
 .video-play span{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--primary);transition:background .2s ease}
 .video-play svg{width:26px;height:26px;margin-inline-start:3px;fill:#fff}
 .video-cap{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;padding:12px 14px}
 .video-meta{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;min-width:0}
-.video-kind{font-size:var(--fs-xs);color:var(--muted);border:1px solid var(--line-2);border-radius:4px;padding:1px 7px;white-space:nowrap}
 .video-title{font-size:var(--fs-sm);color:var(--ink);font-weight:600}
 .video-link{font-size:var(--fs-sm);color:var(--primary);border-bottom:1px solid var(--line-2);white-space:nowrap}
 .video-link:hover{border-bottom-color:var(--primary)}
@@ -391,6 +388,3 @@ html[data-theme="dark"] .icon-btn .ic-sun{display:none}
   .video-cap{padding:11px 12px}
   .video-link{white-space:normal}
 }
-.video-block>h2{font-size:var(--fs-lg)}
-.video-meta{display:block}
-.video-kind{display:inline-block;margin:0 0 6px}

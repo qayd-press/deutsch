@@ -1,11 +1,6 @@
 {
   "videos": [
     { "youtube": "oFL1wC1hYis", "lesson": "a1-01", "kind": "lesson", "title": "الدرس 1: التحيات والتعريف بالنفس + نطق الحروف (A1)" },
-    { "youtube": "GACpiNZ73mY", "lesson": "a1-03", "kind": "lesson", "title": "الدرس 2: بياناتك الشخصية ومهنتك + الأرقام (A1)", "live_at": "2026-12-14T20:00:00+02:00" },
-    { "youtube": "NQHy9ZwZblw", "lesson": "a1-02", "kind": "short", "title": "ei ولا ie؟ الصوت اللي بيفرق في الألماني" },
-    { "youtube": "LnZu2OS44yo", "lesson": "a1-02", "kind": "short", "title": "sch ولا ch؟ نطق الحرفين اللي بيلخبطوا كل مبتدئ" },
-    { "youtube": "Wl1VYkk_ip0", "lesson": "a1-03", "kind": "short", "title": "الأرقام الألمانية بعد العشرين: ليه بتتقرا بالعكس؟" },
-    { "youtube": "8WhhLLtrse0", "lesson": "a1-09", "kind": "short", "title": "إزاي تنفي جملة ألمانية؟ nicht في مكانها الصح" },
-    { "youtube": "NSdGJ9nI28o", "level": "a1", "kind": "short", "title": "der ولا die؟ المهن في الألماني مذكر ومؤنث" }
+    { "youtube": "GACpiNZ73mY", "lesson": "a1-03", "kind": "lesson", "title": "الدرس 2: بياناتك الشخصية ومهنتك + الأرقام (A1)", "live_at": "2026-12-14T20:00:00+02:00" }
   ]
 }
