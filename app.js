@@ -530,3 +530,16 @@
     initTheme(); initNav(); initExercises(); initLesson(); initLevels(); initPlan(); initTest(); initDict(); initQuiz(); initVideos();
   });
 })();
+
+/* Analytics (GoatCounter) - invisible to visitors, no cookies. */
+(function () {
+  try {
+    if (window.__gcloaded) return;
+    window.__gcloaded = 1;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.setAttribute('data-goatcounter', 'https://qayd.goatcounter.com/count');
+    document.head.appendChild(s);
+  } catch (e) {}
+})();
