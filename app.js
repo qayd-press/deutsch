@@ -543,3 +543,34 @@
     document.head.appendChild(s);
   } catch (e) {}
 })();
+
+/* Quick reference links inside lesson pages (lesson <-> reference page, both ways). */
+(function () {
+  var MAP = {
+    "a1-03": [["zahlen.html", "الأرقام بالألماني من ٠ لـ ١٠٠ — جدول كامل بالنطق"]],
+    "a1-06": [["der-die-das.html", "der die das: أشهر الأسماء بأداتها — جدول كامل بالنطق"]],
+    "a1-07": [["pronomen.html", "الضمائر وتصريف sein / haben / werden — جداول كاملة"]],
+    "a1-11": [["uhrzeit.html", "الساعة بالألماني بثلاث طرق"], ["tage-monate.html", "أيام الأسبوع والشهور بالألماني"]]
+  };
+  function add() {
+    var btn = document.querySelector("#mark-done[data-lesson]");
+    if (!btn) return;
+    var id = btn.getAttribute("data-lesson");
+    var items = MAP[id];
+    if (!items || document.querySelector(".qref-box")) return;
+    var goal = document.querySelector(".goal");
+    if (!goal || !goal.parentNode) return;
+    var box = document.createElement("div");
+    box.className = "grammar-box qref-box";
+    var ul = document.createElement("ul");
+    for (var i = 0; i < items.length; i++) {
+      var li = document.createElement("li");
+      li.innerHTML = 'مرجع سريع: <a href="' + items[i][0] + '">' + items[i][1] + "</a>";
+      ul.appendChild(li);
+    }
+    box.appendChild(ul);
+    goal.parentNode.insertBefore(box, goal.nextSibling);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", add);
+  else add();
+})();
