@@ -568,7 +568,8 @@
       '.gate-lock h2{margin:6px 0 10px;font-size:23px}' +
       '.gate-lock p{margin:0 0 16px;font-size:15px;line-height:1.75;opacity:.88}' +
       '.gate-lock small{display:block;margin-top:14px;font-size:12.5px;opacity:.6;line-height:1.6}' +
-      '.gate-icon{font-size:34px;line-height:1}';
+      '.gate-icon{font-size:34px;line-height:1}' +
+      '.gate-back{display:inline-block;margin-top:14px;background:none;border:1px solid #cbd5e1;color:inherit;border-radius:999px;padding:10px 18px;font-size:14px;cursor:pointer;font-family:inherit}' +
     document.head.appendChild(st);
 
     function bar(txt) {
@@ -589,18 +590,13 @@
         '<h2>الدرس بيتفتح بعد الاشتراك</h2>' +
         '<p>الدرس ده جزء من سلسلة «تعلم الألمانية من الصفر» — ٣٢ درس من A1 لـB1 على يوتيوب، مجانية بالكامل.</p>' +
         '<a class="sub-btn" target="_blank" rel="noopener" href="' + CH + '">اشترك في القناة وافتح الدرس</a>' +
-        '<small>الزرار بيفتح صفحة القناة في تاب جديد. لما ترجع للصفحة دي، اضغط «فتحت الدرس» وهتلاقي الشرح كامل.</small>';
+        '<small>الزرار بيفتح صفحة القناة في تاب جديد. لما ترجع للصفحة دي، اضغط «اشتركت — افتح الدرس» وهتلاقي الشرح كامل.</small>' +
+        '<br><button type="button" id="gate-open" class="gate-back">اشتركت — افتح الدرس</button>';
       main.parentNode.insertBefore(box, main);
 
-      var back = document.createElement('div');
-      back.className = 'sub-bar';
-      back.style.marginTop = '14px';
-      back.innerHTML = '<p>اشتركت خلاص؟</p><button type="button" class="sub-btn" id="gate-open">فتحت الدرس</button>';
-      box.parentNode.insertBefore(back, box.nextSibling);
-
-      back.querySelector('#gate-open').addEventListener('click', function () {
+      box.querySelector('#gate-open').addEventListener('click', function () {
         try { localStorage.setItem(KEY, '1'); } catch (e) {}
-        box.remove(); back.remove();
+        box.remove();
         [].forEach.call(main.children, function (el) { el.style.display = ''; });
         main.parentNode.insertBefore(bar('أهلاً بيك — الدرس اتفتح. اشترك وفعّل الجرس عشان درس جديد كل يوم.'), main);
         main.appendChild(bar('لو الدرس عجبك، اشترك وفعّل الجرس — درس جديد كل يوم.'));
