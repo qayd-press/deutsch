@@ -531,7 +531,7 @@
   });
 })();
 
-/* Analytics (GoatCounter) - invisible to visitors, no cookies. */
+/* Analytics (GoatCounter) — invisible to visitors, no cookies. */
 (function () {
   try {
     if (window.__gcloaded) return;
@@ -544,85 +544,72 @@
   } catch (e) {}
 })();
 
-/* Quick reference links inside lesson pages (lesson <-> reference page, both ways). */
+/* ===== بوابة الاشتراك (نسخة ٢) — 19/12 ===== */
 (function () {
-  var MAP = {
-    "a1-03": [["zahlen.html", "الأرقام بالألماني من ٠ لـ ١٠٠ — جدول كامل بالنطق"]],
-    "a1-06": [["der-die-das.html", "der die das: أشهر الأسماء بأداتها — جدول كامل بالنطق"]],
-    "a1-07": [["pronomen.html", "الضمائر وتصريف sein / haben / werden — جداول كاملة"]],
-    "a1-11": [["uhrzeit.html", "الساعة بالألماني بثلاث طرق"], ["tage-monate.html", "أيام الأسبوع والشهور بالألماني"]]
-  };
-  function add() {
-    var btn = document.querySelector("#mark-done[data-lesson]");
-    if (!btn) return;
-    var id = btn.getAttribute("data-lesson");
-    var items = MAP[id];
-    if (!items || document.querySelector(".qref-box")) return;
-    var goal = document.querySelector(".goal");
-    if (!goal || !goal.parentNode) return;
-    var box = document.createElement("div");
-    box.className = "grammar-box qref-box";
-    var ul = document.createElement("ul");
-    for (var i = 0; i < items.length; i++) {
-      var li = document.createElement("li");
-      li.innerHTML = 'مرجع سريع: <a href="' + items[i][0] + '">' + items[i][1] + "</a>";
-      ul.appendChild(li);
+  try {
+    var CH = 'https://www.youtube.com/@Ta3allamAlmaniya?sub_confirmation=1';
+    var FREE = ['a1-01', 'a1-03'];
+    var KEY = 'dvn.sub.v1';
+    var file = (location.pathname.split('/').pop() || '').replace('.html', '');
+    if (!/^(a[12]|b1)-\d\d$/.test(file) || FREE.indexOf(file) !== -1) return;
+    var main = document.querySelector('.lesson-main');
+    if (!main || main.dataset.gate2) return;
+    main.dataset.gate2 = '1';
+
+    var st = document.createElement('style');
+    st.textContent =
+      '.sub-bar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:16px auto;padding:14px 18px;border-radius:16px;background:#0f172a;color:#fff;max-width:760px}' +
+      '.sub-bar p{margin:0;font-size:15px;line-height:1.6;opacity:.92}' +
+      '.sub-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#e11d48;color:#fff!important;text-decoration:none;font-weight:800;padding:13px 24px;border-radius:999px;font-size:15px;border:0;cursor:pointer;font-family:inherit}' +
+      '.sub-btn:hover{background:#be123c}' +
+      '.sub-btn svg{width:18px;height:18px;fill:currentColor}' +
+      '.gate-lock{max-width:640px;margin:26px auto;text-align:center;background:#fff;border:1px solid rgba(148,163,184,.4);border-radius:22px;padding:26px 22px;box-shadow:0 12px 38px rgba(2,6,23,.12)}' +
+      '[data-theme=dark] .gate-lock{background:#0f172a;border-color:rgba(148,163,184,.3)}' +
+      '.gate-lock h2{margin:6px 0 10px;font-size:23px}' +
+      '.gate-lock p{margin:0 0 16px;font-size:15px;line-height:1.75;opacity:.88}' +
+      '.gate-lock small{display:block;margin-top:14px;font-size:12.5px;opacity:.6;line-height:1.6}' +
+      '.gate-icon{font-size:34px;line-height:1}';
+    document.head.appendChild(st);
+
+    function bar(txt) {
+      var d = document.createElement('div');
+      d.className = 'sub-bar';
+      d.innerHTML = '<p>' + txt + '</p><a class="sub-btn" target="_blank" rel="noopener" href="' + CH + '">اشترك في القناة</a>';
+      return d;
     }
-    box.appendChild(ul);
-    goal.parentNode.insertBefore(box, goal.nextSibling);
-  }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", add);
-  else add();
-})();
 
-(function () {
-  var CH = 'https://www.youtube.com/@Ta3allamAlmaniya?sub_confirmation=1';
-  var FREE = ['a1-01', 'a1-03'];
-  var file = (location.pathname.split('/').pop() || '').replace('.html', '');
-  var isLesson = /^(a[12]|b1)-\d\d$/.test(file);
-  if (!isLesson || FREE.indexOf(file) !== -1) return;
+    var unlocked = false;
+    try { unlocked = localStorage.getItem(KEY) === '1'; } catch (e) {}
 
-  var main = document.querySelector('.lesson-main');
-  if (!main) return;
+    if (!unlocked) {
+      [].forEach.call(main.children, function (el) { el.style.display = 'none'; });
+      var box = document.createElement('div');
+      box.className = 'gate-lock';
+      box.innerHTML = '<div class="gate-icon">🔒</div>' +
+        '<h2>الدرس بيتفتح بعد الاشتراك</h2>' +
+        '<p>الدرس ده جزء من سلسلة «تعلم الألمانية من الصفر» — ٣٢ درس من A1 لـB1 على يوتيوب، مجانية بالكامل.</p>' +
+        '<a class="sub-btn" target="_blank" rel="noopener" href="' + CH + '">اشترك في القناة وافتح الدرس</a>' +
+        '<small>الزرار بيفتح صفحة القناة في تاب جديد. لما ترجع للصفحة دي، اضغط «فتحت الدرس» وهتلاقي الشرح كامل.</small>';
+      main.parentNode.insertBefore(box, main);
 
-  function subBar(text) {
-    var d = document.createElement('div');
-    d.className = 'sub-bar';
-    d.innerHTML = '<p>' + text + '</p><a class="sub-btn" href="' + CH + '" target="_blank" rel="noopener">' +
-      '<svg viewBox="0 0 24 24"><path d="M23 12s0-3.9-.5-5.7c-.3-1-1-1.8-2-2C18.7 3.8 12 3.8 12 3.8s-6.7 0-8.5.5c-1 .2-1.7 1-2 2C1 8.1 1 12 1 12s0 3.9.5 5.7c.3 1 1 1.8 2 2 1.8.5 8.5.5 8.5.5s6.7 0 8.5-.5c1-.2 1.7-1 2-2C23 15.9 23 12 23 12zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg>' +
-      'اشترك في القناة</a>';
-    return d;
-  }
+      var back = document.createElement('div');
+      back.className = 'sub-bar';
+      back.style.marginTop = '14px';
+      back.innerHTML = '<p>اشتركت خلاص؟</p><button type="button" class="sub-btn" id="gate-open">فتحت الدرس</button>';
+      box.parentNode.insertBefore(back, box.nextSibling);
 
-  var head = document.querySelector('.lesson-head');
-  if (head && head.parentNode) head.parentNode.insertBefore(subBar('الشرح المكتوب هنا بداية الدرس — الدرس كامل بالفيديو على القناة.'), head.nextSibling);
+      back.querySelector('#gate-open').addEventListener('click', function () {
+        try { localStorage.setItem(KEY, '1'); } catch (e) {}
+        box.remove(); back.remove();
+        [].forEach.call(main.children, function (el) { el.style.display = ''; });
+        main.parentNode.insertBefore(bar('أهلاً بيك — الدرس اتفتح. اشترك وفعّل الجرس عشان درس جديد كل يوم.'), main);
+        main.appendChild(bar('لو الدرس عجبك، اشترك وفعّل الجرس — درس جديد كل يوم.'));
+      });
+      return;
+    }
 
-  var kids = Array.prototype.slice.call(main.children);
-  var keepTo = -1;
-  for (var i = 0; i < kids.length; i++) {
-    var t = (kids[i].textContent || '').trim();
-    if (kids[i].tagName === 'H2' && /الكلمات/.test(t)) { keepTo = i + 1; break; }
-  }
-  if (keepTo < 0) keepTo = Math.min(3, kids.length - 1);
-
-  var rest = kids.slice(keepTo + 1);
-  if (!rest.length) return;
-
-  var box = document.createElement('div');
-  box.className = 'gate-locked';
-  main.appendChild(box);
-  rest.forEach(function (el) { box.appendChild(el); });
-
-  var panel = document.createElement('div');
-  panel.className = 'gate-panel';
-  panel.innerHTML = '<span class="gate-badge">🔒 باقي الدرس مقفول</span>' +
-    '<h3>كمّل الدرس على القناة</h3>' +
-    '<p>الشرح كامل، الأمثلة بالنطق، والتدريبات المصحّحة — كلها في فيديو الدرس على يوتيوب. مجاني بالكامل.</p>' +
-    '<a class="sub-btn" href="' + CH + '" target="_blank" rel="noopener">' +
-    '<svg viewBox="0 0 24 24"><path d="M23 12s0-3.9-.5-5.7c-.3-1-1-1.8-2-2C18.7 3.8 12 3.8 12 3.8s-6.7 0-8.5.5c-1 .2-1.7 1-2 2C1 8.1 1 12 1 12s0 3.9.5 5.7c.3 1 1 1.8 2 2 1.8.5 8.5.5 8.5.5s6.7 0 8.5-.5c1-.2 1.7-1 2-2C23 15.9 23 12 23 12zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg>' +
-    'اشترك وكمّل الدرس</a>';
-  box.parentNode.insertBefore(panel, box.nextSibling);
-
-  var last = main.lastElementChild;
-  if (last) main.appendChild(subBar('لو الدرس عجبك، اشترك وفعّل الجرس — درس جديد كل يوم.'));
+    var head = document.querySelector('.lesson-head');
+    if (head && head.parentNode) head.parentNode.insertBefore(bar('الدرس مفتوح — اشترك وفعّل الجرس عشان يوصلك كل درس جديد.'), head.nextSibling);
+    main.appendChild(bar('لو الدرس عجبك، اشترك وفعّل الجرس — درس جديد كل يوم.'));
+  } catch (e) {}
 })();
