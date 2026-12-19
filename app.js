@@ -574,3 +574,55 @@
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", add);
   else add();
 })();
+
+(function () {
+  var CH = 'https://www.youtube.com/@Ta3allamAlmaniya?sub_confirmation=1';
+  var FREE = ['a1-01', 'a1-03'];
+  var file = (location.pathname.split('/').pop() || '').replace('.html', '');
+  var isLesson = /^(a[12]|b1)-\d\d$/.test(file);
+  if (!isLesson || FREE.indexOf(file) !== -1) return;
+
+  var main = document.querySelector('.lesson-main');
+  if (!main) return;
+
+  function subBar(text) {
+    var d = document.createElement('div');
+    d.className = 'sub-bar';
+    d.innerHTML = '<p>' + text + '</p><a class="sub-btn" href="' + CH + '" target="_blank" rel="noopener">' +
+      '<svg viewBox="0 0 24 24"><path d="M23 12s0-3.9-.5-5.7c-.3-1-1-1.8-2-2C18.7 3.8 12 3.8 12 3.8s-6.7 0-8.5.5c-1 .2-1.7 1-2 2C1 8.1 1 12 1 12s0 3.9.5 5.7c.3 1 1 1.8 2 2 1.8.5 8.5.5 8.5.5s6.7 0 8.5-.5c1-.2 1.7-1 2-2C23 15.9 23 12 23 12zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg>' +
+      'اشترك في القناة</a>';
+    return d;
+  }
+
+  var head = document.querySelector('.lesson-head');
+  if (head && head.parentNode) head.parentNode.insertBefore(subBar('الشرح المكتوب هنا بداية الدرس — الدرس كامل بالفيديو على القناة.'), head.nextSibling);
+
+  var kids = Array.prototype.slice.call(main.children);
+  var keepTo = -1;
+  for (var i = 0; i < kids.length; i++) {
+    var t = (kids[i].textContent || '').trim();
+    if (kids[i].tagName === 'H2' && /الكلمات/.test(t)) { keepTo = i + 1; break; }
+  }
+  if (keepTo < 0) keepTo = Math.min(3, kids.length - 1);
+
+  var rest = kids.slice(keepTo + 1);
+  if (!rest.length) return;
+
+  var box = document.createElement('div');
+  box.className = 'gate-locked';
+  main.appendChild(box);
+  rest.forEach(function (el) { box.appendChild(el); });
+
+  var panel = document.createElement('div');
+  panel.className = 'gate-panel';
+  panel.innerHTML = '<span class="gate-badge">🔒 باقي الدرس مقفول</span>' +
+    '<h3>كمّل الدرس على القناة</h3>' +
+    '<p>الشرح كامل، الأمثلة بالنطق، والتدريبات المصحّحة — كلها في فيديو الدرس على يوتيوب. مجاني بالكامل.</p>' +
+    '<a class="sub-btn" href="' + CH + '" target="_blank" rel="noopener">' +
+    '<svg viewBox="0 0 24 24"><path d="M23 12s0-3.9-.5-5.7c-.3-1-1-1.8-2-2C18.7 3.8 12 3.8 12 3.8s-6.7 0-8.5.5c-1 .2-1.7 1-2 2C1 8.1 1 12 1 12s0 3.9.5 5.7c.3 1 1 1.8 2 2 1.8.5 8.5.5 8.5.5s6.7 0 8.5-.5c1-.2 1.7-1 2-2C23 15.9 23 12 23 12zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg>' +
+    'اشترك وكمّل الدرس</a>';
+  box.parentNode.insertBefore(panel, box.nextSibling);
+
+  var last = main.lastElementChild;
+  if (last) main.appendChild(subBar('لو الدرس عجبك، اشترك وفعّل الجرس — درس جديد كل يوم.'));
+})();
