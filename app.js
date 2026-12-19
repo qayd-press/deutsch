@@ -559,7 +559,7 @@
     var st = document.createElement('style');
     st.textContent =
       '.sub-bar{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:16px auto;padding:14px 18px;border-radius:16px;background:#0f172a;color:#fff;max-width:760px}' +
-      '.sub-bar p{margin:0;font-size:15px;line-height:1.6;opacity:.92}' +
+      '.sub-bar p{margin:0;font-size:15px;line-height:1.6;color:#e8eef8!important;opacity:1}' +
       '.sub-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#e11d48;color:#fff!important;text-decoration:none;font-weight:800;padding:13px 24px;border-radius:999px;font-size:15px;border:0;cursor:pointer;font-family:inherit}' +
       '.sub-btn:hover{background:#be123c}' +
       '.sub-btn svg{width:18px;height:18px;fill:currentColor}' +
