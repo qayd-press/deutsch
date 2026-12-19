@@ -551,7 +551,7 @@
     var FREE = ['a1-01', 'a1-03'];
     var KEY = 'dvn.sub.v1';
     var file = (location.pathname.split('/').pop() || '').replace('.html', '');
-    if (!/^(a[12]|b1)-\d\d$/.test(file) || FREE.indexOf(file) !== -1) return;
+    if (!/^(a[12]|b1)-\d\d$/.test(file)) return;
     var main = document.querySelector('.lesson-main');
     if (!main || main.dataset.gate2) return;
     main.dataset.gate2 = '1';
@@ -577,6 +577,13 @@
       d.className = 'sub-bar';
       d.innerHTML = '<p>' + txt + '</p><a class="sub-btn" target="_blank" rel="noopener" href="' + CH + '">اشترك في القناة</a>';
       return d;
+    }
+
+    if (FREE.indexOf(file) !== -1) {
+      var fh = document.querySelector('.lesson-head');
+      if (fh && fh.parentNode) fh.parentNode.insertBefore(bar('الدرس ده مفتوح بالكامل — اشترك وفعّل الجرس عشان يوصلك كل درس جديد.'), fh.nextSibling);
+      main.appendChild(bar('لو الدرس عجبك، اشترك وفعّل الجرس — درس جديد كل يوم.'));
+      return;
     }
 
     var unlocked = false;
