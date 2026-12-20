@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instinct Upload - authorization</title>
+<style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;color:#1c1e21;line-height:1.6}
+  h1{font-size:1.3rem}
+  #code{display:block;width:100%;box-sizing:border-box;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;padding:12px;border:2px solid #1a73e8;border-radius:8px;background:#f8fbff;word-break:break-all;margin:12px 0}
+  button{font-size:16px;padding:10px 18px;border-radius:8px;border:0;background:#1a73e8;color:#fff;cursor:pointer}
+  .muted{color:#65676b;font-size:.9rem}
+  .err{color:#b3261e;font-weight:600}
+</style>
+</head>
+<body>
+<h1 id="title">Instinct Upload - authorization</h1>
+<p id="msg">Reading the authorization result...</p>
+<textarea id="code" readonly rows="3" hidden></textarea>
+<button id="copy" hidden>Copy code</button>
+<p class="muted" id="hint" hidden>Send this code back. It can be used once and expires in about 10 minutes.</p>
+<script>
+(function () {
+  var p = new URLSearchParams(window.location.search);
+  var code = p.get('code');
+  var err = p.get('error');
+  var msg = document.getElementById('msg');
+  var box = document.getElementById('code');
+  var btn = document.getElementById('copy');
+  var hint = document.getElementById('hint');
+  if (code) {
+    msg.textContent = 'Authorized. Copy the code below and send it back.';
+    box.hidden = false; box.value = code; btn.hidden = false; hint.hidden = false;
+    box.addEventListener('focus', function () { box.select(); });
+    btn.addEventListener('click', function () {
+      box.select();
+      if (navigator.clipboard) { navigator.clipboard.writeText(code); }
+      else { document.execCommand('copy'); }
+      btn.textContent = 'Copied';
+    });
+    box.focus();
+  } else if (err) {
+    msg.className = 'err';
+    msg.textContent = 'Authorization was not completed: ' + err;
+    document.getElementById('title').textContent = 'Authorization cancelled';
+  } else {
+    msg.textContent = 'No authorization code in this link.';
+  }
+})();
+</script>
+</body>
+</html>
